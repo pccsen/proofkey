@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustMe Zero-Trust</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="sky"></div>
+  <div class="page">
+    <header class="panel glass">
+      <div class="logo">🛡️ TrustMe</div>
+      <div class="tag">Zero-Trust · PoU-gated</div>
+    </header>
+
+    <main class="grid">
+      <section class="card glass">
+        <h2>Register Wallet</h2>
+        <div class="field">
+          <label>Wallet</label>
+          <input id="wallet" placeholder="0x..." />
+        </div>
+        <button id="registerBtn">Register</button>
+        <div class="hint" id="registerStatus"></div>
+      </section>
+
+      <section class="card glass">
+        <h2>Request Access</h2>
+        <div class="field">
+          <label>Action</label>
+          <input id="action" placeholder="deploy" value="deploy" />
+        </div>
+        <div class="field">
+          <label>Service</label>
+          <input id="service" placeholder="k8s-prod" value="k8s-prod" />
+        </div>
+        <div class="field">
+          <label>TTL (sec)</label>
+          <input id="ttl" type="number" min="60" max="3600" value="600" />
+        </div>
+        <div class="field">
+          <label>Wallet</label>
+          <input id="reqWallet" placeholder="0x..." />
+        </div>
+        <button id="requestBtn">Create Request</button>
+        <div class="hint" id="requestStatus"></div>
+      </section>
+
+      <section class="card glass">
+        <h2>Verify PoU</h2>
+        <div class="field">
+          <label>Request ID</label>
+          <input id="reqId" type="number" />
+        </div>
+        <div class="field">
+          <label>Proof Payload</label>
+          <input id="payload" placeholder="session-123" value="session-123" />
+        </div>
+        <button id="verifyBtn">Verify & Decide</button>
+        <div class="hint" id="verifyStatus"></div>
+      </section>
+
+      <section class="card glass">
+        <h2>Status & Metrics</h2>
+        <div class="status" id="statusBox">
+          <div class="dot"></div>
+          <div>
+            <div class="status-label">API</div>
+            <div class="status-value" id="health">checking...</div>
+          </div>
+        </div>
+        <pre id="log" class="log"></pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
+
